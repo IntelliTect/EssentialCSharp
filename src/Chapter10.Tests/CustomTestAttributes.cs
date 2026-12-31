@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using System.Runtime.CompilerServices;
 
 namespace Chapter10.Tests.CustomTestAttributes;
 
@@ -11,7 +12,14 @@ namespace Chapter10.Tests.CustomTestAttributes;
 /// </summary>
 public class TestMethodWithIgnoreIfSupportAttribute : TestMethodAttribute
 {
-    public override TestResult[] Execute(ITestMethod testMethod)
+    public TestMethodWithIgnoreIfSupportAttribute(
+        [CallerFilePath] string callerFilePath = "",
+        [CallerLineNumber] int callerLineNumber = -1)
+        : base(callerFilePath, callerLineNumber)
+    {
+    }
+
+    public override Task<TestResult[]> ExecuteAsync(ITestMethod testMethod)
     {
         var ignoreAttributes = TestMethodWithIgnoreIfSupportAttribute.FindAttributes(testMethod);
 
@@ -21,24 +29,24 @@ public class TestMethodWithIgnoreIfSupportAttribute : TestMethodAttribute
             if (ignoreAttribute.ShouldIgnore(testMethod))
             {
                 var message = $"Test not executed. Conditional ignore method '{ignoreAttribute.IgnoreCriteriaMethodName}' evaluated to 'true'.";
-                return new[]
+                return Task.FromResult(new[]
                 {
                 new TestResult
                 {
                     Outcome = UnitTestOutcome.Inconclusive,
                     TestFailureException = new AssertInconclusiveException(message)
                 }
-            };
+            });
             }
         }
-        return base.Execute(testMethod);
+        return base.ExecuteAsync(testMethod);
     }
 
     private static IEnumerable<IgnoreIfAttribute> FindAttributes(ITestMethod testMethod)
     {
         // Look for an [IgnoreIf] on the method, including any virtuals this method overrides
         var ignoreAttributes = new List<IgnoreIfAttribute>();
-        ignoreAttributes.AddRange(testMethod.GetAttributes<IgnoreIfAttribute>(inherit: true));
+        ignoreAttributes.AddRange(testMethod.GetAttributes<IgnoreIfAttribute>());
 
         // Walk the class hierarchy looking for an [IgnoreIf] attribute
         var type = testMethod.MethodInfo.DeclaringType;

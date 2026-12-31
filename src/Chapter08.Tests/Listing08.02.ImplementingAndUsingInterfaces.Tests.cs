@@ -31,7 +31,6 @@ The Hitchhiker's Guide to the Galaxy                     Douglas Adams      1979
 public class ConsoleListControlTests
 {
     [TestMethod]
-    [ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void List_HeadersAndItemsNotOfSameLength_ArgumentOutOfRangeException()
     {
         IListable[] contacts = {
@@ -40,7 +39,8 @@ public class ConsoleListControlTests
                 "123 Main St., Spokane, WA  99037",
                 "123-123-1234")
         };
-        ConsoleListControl.List(new[]{"Header1", "Header2"}, contacts);
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(
+            () => ConsoleListControl.List(new[]{"Header1", "Header2"}, contacts));
     }
 
     [TestMethod]

@@ -56,7 +56,6 @@ public class ProgramTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
     public void Main_TooManyArguments_ThrowException()
     {
         string[] arguments = {
@@ -67,6 +66,7 @@ public class ProgramTests
             "UnexpectedArgument"
         };
 
-        Program.Main(arguments);
+        Assert.ThrowsExactly<ArgumentException>(
+            () => Program.Main(arguments));
     }
 }

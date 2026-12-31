@@ -4,13 +4,13 @@ namespace AddisonWesley.Michaelis.EssentialCSharp.Chapter09.Listing09_25.Tests;
 public class ProgramTests
 {
     [TestMethod]
-    [ExpectedException(typeof(InvalidCastException))]
     public void AddToArrayIndexWithoutCasing()
     {
         string expected = "<<7>>";
 
-        IntelliTect.TestTools.Console.ConsoleAssert.Expect(
-            expected, DisplayFibonacci.Main);
+        Assert.ThrowsExactly<InvalidCastException>(() =>
+            IntelliTect.TestTools.Console.ConsoleAssert.Expect(
+                expected, DisplayFibonacci.Main));
     }
 
     [TestMethod]

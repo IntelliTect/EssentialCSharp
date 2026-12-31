@@ -7,7 +7,7 @@ public class EmployeeTests
     public void Employee_SetNameAsNull_ThrowsArgumentNullException()
     {
         Employee employee;
-        Assert.ThrowsException<ArgumentNullException>(() => employee = new(null!));
+        Assert.ThrowsExactly<ArgumentNullException>(() => employee = new(null!));
     }
 
     [TestMethod]

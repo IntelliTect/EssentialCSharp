@@ -17,7 +17,7 @@
       <PackageReference Include="Microsoft.CodeAnalysis" />
       <PackageReference Include="IntelliTect.TestTools.Console" />
       <PackageReference Include="coverlet.msbuild" />
-      <PackageReference Include="Microsoft.CodeAnalysis.CSharp.SourceGenerators.Testing.MSTest" />
+      <PackageReference Include="Microsoft.CodeAnalysis.CSharp.SourceGenerators.Testing" />
   </ItemGroup>
   <ItemGroup>
       <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting"/>

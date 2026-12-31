@@ -7,7 +7,7 @@ public class ProgramTests
     [TestMethod]
     public void MainTest_ArgsHasZeroElements_ThrowException()
     {
-        Assert.ThrowsException<ArgumentException>(
+        Assert.ThrowsExactly<ArgumentException>(
             () => Program.Main(Array.Empty<string>()));
     }
 

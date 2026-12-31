@@ -19,25 +19,25 @@ public class ArrayHighlightsTests
 
     // 6.
     [TestMethod]
-    [ExpectedException(typeof(IndexOutOfRangeException))]
     public void IndexingOffTheEndOfArrayTest()
     {
-        CommonArrayCodingErrors.IndexingOffTheEndOfArray();
+        Assert.ThrowsExactly<IndexOutOfRangeException>(
+            () => CommonArrayCodingErrors.IndexingOffTheEndOfArray());
     }
 
     // 7.
     [TestMethod]
-    [ExpectedException(typeof(IndexOutOfRangeException))]
     public void Hat0IsOnePastTheEndOfTheArray1Test()
     {
-        CommonArrayCodingErrors.Hat0IsOnePastTheEndOfTheArray1();
+        Assert.ThrowsExactly<IndexOutOfRangeException>(
+            () => CommonArrayCodingErrors.Hat0IsOnePastTheEndOfTheArray1());
     }
 
     // 8.
     [TestMethod]
-    [ExpectedException(typeof(IndexOutOfRangeException))]
     public void Hat0IsOnePastTheEndOfTheArray2Test()
     {
-        CommonArrayCodingErrors.LastItemIsLengthMinus1();
+        Assert.ThrowsExactly<IndexOutOfRangeException>(
+            () => CommonArrayCodingErrors.LastItemIsLengthMinus1());
     }
 }

@@ -19,7 +19,7 @@ public class ProgramTests
     public void Employee_NotFullNamePassed_ThrowArgumentException()
     {
         Employee employee = new("Inigo", "Montoya");
-        Assert.ThrowsException<ArgumentException>(
+        Assert.ThrowsExactly<ArgumentException>(
                        () => employee.FullName = "FirstName");
     }
 
