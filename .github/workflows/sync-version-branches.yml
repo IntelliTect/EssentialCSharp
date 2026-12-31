@@ -13,7 +13,33 @@ jobs:
   sync_branches:
     name: Sync Branches
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Lets the job request an OIDC token, which the GitHub App trusts in place of a private key.
+      id-token: write
     steps:
+      # Mints a short-lived installation token for the sync GitHub App through workload federation.
+      # The app's federation policy must trust this workflow file on v12.0, and the app must be a
+      # bypass actor on the v13.0 rulesets so it can push the merge commit.
+      - name: Get GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3.5.0
+        with:
+          client-id: ${{ vars.SYNC_APP_CLIENT_ID }}
+          permission-contents: write
+          # Merges from v12.0 can include changes under .github/workflows.
+          permission-workflows: write
+
+      - name: Get GitHub App bot identity
+        id: bot
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          bot_user_id=$(gh api "/users/${APP_SLUG}%5Bbot%5D" --jq .id)
+          echo "name=${APP_SLUG}[bot]" >> "$GITHUB_OUTPUT"
+          echo "email=${bot_user_id}+${APP_SLUG}[bot]@users.noreply.github.com" >> "$GITHUB_OUTPUT"
+
       - name: Keep v13.0 in sync with v12.0
         uses: jojomatik/sync-branch@v2.0.2
         with:
@@ -21,6 +47,6 @@ jobs:
           target: "v13.0"
           strategy: "merge"
           resolve_conflicts: "false"
-          git_committer_name: 'BenjaminMichaelisBot'
-          git_committer_email: 'github@relay.benjamin.michaelis.net'
-          github_token: ${{ secrets.GIT_PUSHTOKEN }}
+          git_committer_name: ${{ steps.bot.outputs.name }}
+          git_committer_email: ${{ steps.bot.outputs.email }}
+          github_token: ${{ steps.app-token.outputs.token }}
