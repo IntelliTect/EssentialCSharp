@@ -5,10 +5,10 @@ namespace AddisonWesley.Michaelis.EssentialCSharp.Chapter11.Listing11_01.Tests;
 public class TextNumberParserTests
 {
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
     public void Parse_GivenNull_ThrowsArgumentNullException()
     {
-        TextNumberParser.Parse(null!);
+        Assert.ThrowsExactly<ArgumentNullException>(
+            () => TextNumberParser.Parse(null!));
     }
 
     [TestMethod]

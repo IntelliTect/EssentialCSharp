@@ -5,21 +5,21 @@ namespace AddisonWesley.Michaelis.EssentialCSharp.Chapter06.Listing06_20.Tests;
 public class ProgramTests
 {
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
     public void Initialize_NullForFirstName_ThrowsArgumentNullException()
     {
         Employee employee = new();
         // Null-forgiving operator used with null for testing.
-        employee.Initialize(null!, "Montoya");
+        Assert.ThrowsExactly<ArgumentNullException>(
+            () => employee.Initialize(null!, "Montoya"));
     }
     
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
     public void Initialize_NullForLastName_ThrowsArgumentNullException()
     {
         Employee employee = new();
         // Null-forgiving operator used with null for testing.
-        employee.Initialize("Inigo", null!);
+        Assert.ThrowsExactly<ArgumentNullException>(
+            () => employee.Initialize("Inigo", null!));
     }
     
     [TestMethod]
@@ -41,18 +41,18 @@ public class ProgramTests
     }
     
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
     public void Initialize_BlankForFirstName_ThrowsArgumentException()
     {
         Employee employee = new();
-        employee.Initialize("", "Montoya");
+        Assert.ThrowsExactly<ArgumentException>(
+            () => employee.Initialize("", "Montoya"));
     }
     
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
     public void Initialize_BlankForLastName_ThrowsArgumentException()
     {
         Employee employee = new();
-        employee.Initialize("Inigo", "");
+        Assert.ThrowsExactly<ArgumentException>(
+            () => employee.Initialize("Inigo", ""));
     }
 }

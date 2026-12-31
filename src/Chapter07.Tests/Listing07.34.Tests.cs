@@ -13,11 +13,11 @@ public class DataConversionUsingTheAsOperatorTests
         Assert.AreEqual(contact, Contact.Load(pdaItem));
     }
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
     public void Load_InvalidType()
     {
         PdaItem pdaItem = new PdaItem();
-        Contact.Load(pdaItem);
+        Assert.ThrowsExactly<ArgumentException>(
+            () => Contact.Load(pdaItem));
     }
     [TestMethod]
     public void LoadValidType_TestOutput()

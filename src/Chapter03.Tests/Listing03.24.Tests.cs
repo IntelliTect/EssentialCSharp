@@ -6,6 +6,6 @@ public class ProgramTests
     [TestMethod]
     public void Main_ThrowsIndexOutOfRangeException()
     {
-        Assert.ThrowsException<IndexOutOfRangeException>(Program.Main);
+        Assert.ThrowsExactly<IndexOutOfRangeException>(Program.Main);
     }
 }

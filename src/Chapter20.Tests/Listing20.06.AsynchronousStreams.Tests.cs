@@ -53,7 +53,6 @@ public class AsyncStreamsTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(OperationCanceledException))]
     public async Task EncryptFilesAsync_GivenCancellationToken_DontEncryptAllFiles()
     {
 
@@ -79,16 +78,19 @@ public class AsyncStreamsTests
         try
         {
             // string text = "You've fallen for one of the two classic blunders! The first being never get involved in a land war in Asia but only slightly lesser known: never go in against a cicelean when DEATH is on the line! HAHAHAHAHAHAHA *dies* You only think I guessed wrong! That's what's so funny! I switched glasses when your back was turned! Ha ha! You fool! You fell victim to one of the classic blunders - The most famous of which is 'never get involved in a land war in Asia' - but only slightly less well - known is this: 'Never go against a Sicilian when death is on the line!' Ha ha ha ha ha ha ha!";
-            await foreach (string fileName in
-                Program.EncryptFilesAsync(files, cryptographer)
-                .WithCancellation(cancellationTokenSource.Token))
+            await Assert.ThrowsExactlyAsync<OperationCanceledException>(async () =>
             {
-                count++;
-                if (count >= maxIterationCount)
+                await foreach (string fileName in
+                    Program.EncryptFilesAsync(files, cryptographer)
+                    .WithCancellation(cancellationTokenSource.Token))
                 {
-                    cancellationTokenSource.Cancel();
+                    count++;
+                    if (count >= maxIterationCount)
+                    {
+                        cancellationTokenSource.Cancel();
+                    }
                 }
-            }
+            });
         }
         finally
         {

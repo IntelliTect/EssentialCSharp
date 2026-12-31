@@ -13,11 +13,11 @@ public class GenericExceptionTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
     public void ExpectedExceptionIsNotThrown()
     {
-        ExpectedException<DivideByZeroException>.AssertExceptionThrown(
-            () => { });
+        Assert.ThrowsExactly<InvalidOperationException>(
+            () => ExpectedException<DivideByZeroException>.AssertExceptionThrown(
+                () => { }));
     }
 }
 #endif // NET7_0_OR_GREATER

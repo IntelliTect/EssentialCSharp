@@ -11,7 +11,7 @@ public class PersonTests
             LastName = "Montoya"
         };
         Assert.AreEqual("Montoya", person.LastName);
-        Assert.ThrowsException<ArgumentNullException>(
+        Assert.ThrowsExactly<ArgumentNullException>(
                () => person.LastName = null!);
     }
 
@@ -23,7 +23,7 @@ public class PersonTests
             LastName = "Montoya"
         };
         Assert.AreEqual("Montoya", person.LastName);
-        Assert.ThrowsException<ArgumentException>(
+        Assert.ThrowsExactly<ArgumentException>(
                () => person.LastName = string.Empty);
     }
 
@@ -35,7 +35,7 @@ public class PersonTests
             FirstName = "Inigo"
         };
         Assert.AreEqual("Inigo", person.FirstName);
-        Assert.ThrowsException<ArgumentNullException>(
+        Assert.ThrowsExactly<ArgumentNullException>(
                () => person.FirstName = null!);
     }
 
@@ -47,7 +47,7 @@ public class PersonTests
             FirstName = "Inigo"
         };
         Assert.AreEqual("Inigo", person.FirstName);
-        Assert.ThrowsException<ArgumentException>(
+        Assert.ThrowsExactly<ArgumentException>(
                () => person.FirstName = string.Empty);
     }
 }

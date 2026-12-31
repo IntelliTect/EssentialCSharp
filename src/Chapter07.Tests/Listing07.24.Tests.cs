@@ -44,7 +44,7 @@ public class PeriodsOfTheDayTests
     {
         int invalidHour = 25;
 
-        var exceptionThrown = Assert.ThrowsException<ArgumentOutOfRangeException>(() =>
+        var exceptionThrown = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
         PeriodsOfTheDay.GetPeriodOfDay(invalidHour));
         Assert.IsTrue(exceptionThrown.Message.StartsWith($"The hour of the day specified ({invalidHour}) is invalid."));
     }

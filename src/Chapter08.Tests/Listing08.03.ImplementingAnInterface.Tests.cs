@@ -49,12 +49,12 @@ public class ContactTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
     public void CompareTo_ObjIsNotInstanceOfObject_ArgumentException()
     {
         Contact firstContact = new("Inigo Montoya");
         string someString = "test";
 
-        firstContact.CompareTo(someString);
+        Assert.ThrowsExactly<ArgumentException>(
+            () => firstContact.CompareTo(someString));
     }
 }

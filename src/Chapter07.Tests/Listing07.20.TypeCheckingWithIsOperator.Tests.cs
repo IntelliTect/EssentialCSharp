@@ -30,10 +30,10 @@ public class ProgramTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
     public void Main_GivenNull_Null()
     {
-        Program.Main(new string[] { null! });
+        Assert.ThrowsExactly<ArgumentNullException>(
+            () => Program.Main(new string[] { null! }));
     }
 
     [TestMethod]

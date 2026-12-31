@@ -2,7 +2,6 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Testing;
-using Microsoft.CodeAnalysis.Testing.Verifiers;
 using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 
@@ -125,7 +124,7 @@ public static class CompilerAssert
     //    await CompileAsync(new string[] { fileName }, new string[] { expectedErrorId });
 
     //Custom verifier to ignore diagnostic locations
-    public class CustomMSTestVerifier : MSTestVerifier
+    public class CustomVerifier : DefaultVerifier
     {
         public override void Equal<T>(T expected, T actual, string? message = null)
         {
@@ -137,7 +136,7 @@ public static class CompilerAssert
         }
     }
 
-    private class Test : AnalyzerTest<CustomMSTestVerifier>
+    private class Test : AnalyzerTest<CustomVerifier>
     {
         protected override CompilationOptions CreateCompilationOptions()
         {
