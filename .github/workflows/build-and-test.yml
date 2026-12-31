@@ -27,7 +27,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macOS-latest]
+        # macOS runs in the non-blocking build-and-test-macos job below.
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
       - name: Setup .NET environment
@@ -41,3 +42,17 @@ jobs:
         with:
           trx-file-path: '${{ runner.temp }}/*.trx'
           output-directory: '${{ runner.temp }}/vsplaylists'
+
+  # GitHub-hosted macOS runners are often unavailable ("not acquired ... capacity constraints").
+  # Keep macOS coverage, but in a job no ruleset requires, so it can't block a PR.
+  build-and-test-macos:
+    name: build-and-test on macOS-latest (non-blocking)
+    runs-on: macOS-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup .NET environment
+        uses: ./.github/actions/setup-dotnet
+      - name: Test
+        run: dotnet test --no-build --no-restore --verbosity normal
